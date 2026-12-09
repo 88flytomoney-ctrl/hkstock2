@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09 08:16:00",
+  "generatedAt": "2026-12-09 08:21:31",
   "generatedDate": "2026-12-09",
   "generatedTime": "08:00",
   "stockCount": 20,
@@ -115,8 +115,8 @@
           "open": 3.44,
           "high": 3.47,
           "low": 3.42,
-          "volume": 3295161877,
-          "volumeM": "3295.16M",
+          "volume": 3422605295,
+          "volumeM": "3422.61M",
           "is_predicted": false
         }
       ]
@@ -228,12 +228,12 @@
         {
           "date": "2026-12-09",
           "dateShort": "12/09",
-          "close": 22.6,
+          "close": 22.64,
           "open": 22.58,
           "high": 22.64,
           "low": 22.46,
-          "volume": 444006996,
-          "volumeM": "444.01M",
+          "volume": 463954134,
+          "volumeM": "463.95M",
           "is_predicted": false
         }
       ]
@@ -345,12 +345,12 @@
         {
           "date": "2026-12-09",
           "dateShort": "12/09",
-          "close": 347.8,
+          "close": 348.8,
           "open": 346.6,
           "high": 350.4,
           "low": 344.6,
-          "volume": 15568107,
-          "volumeM": "15.57M",
+          "volume": 16264943,
+          "volumeM": "16.26M",
           "is_predicted": false
         }
       ]
@@ -462,12 +462,12 @@
         {
           "date": "2026-12-09",
           "dateShort": "12/09",
-          "close": 77.38,
+          "close": 77.4,
           "open": 77.26,
           "high": 77.52,
           "low": 76.86,
-          "volume": 62885170,
-          "volumeM": "62.89M",
+          "volume": 65853570,
+          "volumeM": "65.85M",
           "is_predicted": false
         }
       ]
@@ -579,12 +579,12 @@
         {
           "date": "2026-12-09",
           "dateShort": "12/09",
-          "close": 174.0,
+          "close": 173.5,
           "open": 169.0,
           "high": 181.6,
           "low": 166.7,
-          "volume": 21795999,
-          "volumeM": "21.8M",
+          "volume": 22437379,
+          "volumeM": "22.44M",
           "is_predicted": false
         }
       ]
@@ -696,12 +696,12 @@
         {
           "date": "2026-12-09",
           "dateShort": "12/09",
-          "close": 26.66,
+          "close": 26.68,
           "open": 26.32,
           "high": 26.76,
           "low": 25.02,
-          "volume": 146436308,
-          "volumeM": "146.44M",
+          "volume": 148387599,
+          "volumeM": "148.39M",
           "is_predicted": false
         }
       ]
@@ -813,12 +813,12 @@
         {
           "date": "2026-12-09",
           "dateShort": "12/09",
-          "close": 374.8,
+          "close": 374.6,
           "open": 374.8,
           "high": 392.8,
           "low": 368.8,
-          "volume": 7836604,
-          "volumeM": "7.84M",
+          "volume": 8067605,
+          "volumeM": "8.07M",
           "is_predicted": false
         }
       ]
@@ -930,12 +930,12 @@
         {
           "date": "2026-12-09",
           "dateShort": "12/09",
-          "close": 85.75,
+          "close": 85.9,
           "open": 84.5,
           "high": 86.1,
           "low": 84.1,
-          "volume": 33349067,
-          "volumeM": "33.35M",
+          "volume": 35182130,
+          "volumeM": "35.18M",
           "is_predicted": false
         }
       ]
@@ -1047,12 +1047,12 @@
         {
           "date": "2026-12-09",
           "dateShort": "12/09",
-          "close": 24.64,
+          "close": 24.72,
           "open": 25.02,
           "high": 25.38,
           "low": 24.64,
-          "volume": 92021381,
-          "volumeM": "92.02M",
+          "volume": 97893781,
+          "volumeM": "97.89M",
           "is_predicted": false
         }
       ]
@@ -1164,12 +1164,12 @@
         {
           "date": "2026-12-09",
           "dateShort": "12/09",
-          "close": 51.9,
+          "close": 51.95,
           "open": 51.2,
           "high": 52.75,
           "low": 51.05,
-          "volume": 41455672,
-          "volumeM": "41.46M",
+          "volume": 42674172,
+          "volumeM": "42.67M",
           "is_predicted": false
         }
       ]
@@ -1281,12 +1281,12 @@
         {
           "date": "2026-12-09",
           "dateShort": "12/09",
-          "close": 79.1,
+          "close": 79.05,
           "open": 78.3,
           "high": 80.45,
           "low": 77.0,
-          "volume": 26633315,
-          "volumeM": "26.63M",
+          "volume": 27610345,
+          "volumeM": "27.61M",
           "is_predicted": false
         }
       ]
@@ -1398,12 +1398,12 @@
         {
           "date": "2026-12-09",
           "dateShort": "12/09",
-          "close": 45.72,
+          "close": 45.8,
           "open": 46.5,
           "high": 47.72,
           "low": 44.32,
-          "volume": 44128800,
-          "volumeM": "44.13M",
+          "volume": 45660800,
+          "volumeM": "45.66M",
           "is_predicted": false
         }
       ]
@@ -1515,12 +1515,12 @@
         {
           "date": "2026-12-09",
           "dateShort": "12/09",
-          "close": 190.4,
+          "close": 191.2,
           "open": 202.4,
           "high": 203.0,
           "low": 185.8,
-          "volume": 10066064,
-          "volumeM": "10.07M",
+          "volume": 10540957,
+          "volumeM": "10.54M",
           "is_predicted": false
         }
       ]
@@ -1636,8 +1636,8 @@
           "open": 9.85,
           "high": 9.88,
           "low": 9.61,
-          "volume": 193181091,
-          "volumeM": "193.18M",
+          "volume": 200412637,
+          "volumeM": "200.41M",
           "is_predicted": false
         }
       ]
@@ -1753,8 +1753,8 @@
           "open": 54.55,
           "high": 54.55,
           "low": 52.45,
-          "volume": 31685292,
-          "volumeM": "31.69M",
+          "volume": 33489252,
+          "volumeM": "33.49M",
           "is_predicted": false
         }
       ]
@@ -1866,12 +1866,12 @@
         {
           "date": "2026-12-09",
           "dateShort": "12/09",
-          "close": 481.4,
+          "close": 482.6,
           "open": 499.0,
           "high": 499.0,
           "low": 471.8,
-          "volume": 3346184,
-          "volumeM": "3.35M",
+          "volume": 3484234,
+          "volumeM": "3.48M",
           "is_predicted": false
         }
       ]
@@ -1983,246 +1983,12 @@
         {
           "date": "2026-12-09",
           "dateShort": "12/09",
-          "close": 59.5,
+          "close": 59.7,
           "open": 56.3,
           "high": 60.3,
           "low": 56.3,
-          "volume": 26360757,
-          "volumeM": "26.36M",
-          "is_predicted": false
-        }
-      ]
-    },
-    {
-      "code": "07709",
-      "symbol": "7709.HK",
-      "name": "ＸＬ二南方海力士",
-      "prices": [
-        {
-          "date": "2026-11-25",
-          "dateShort": "11/25",
-          "close": 10.8,
-          "open": 11.75,
-          "high": 12.04,
-          "low": 10.52,
-          "volume": 301227894,
-          "volumeM": "301.23M",
-          "is_predicted": false
-        },
-        {
-          "date": "2026-11-26",
-          "dateShort": "11/26",
-          "close": 11.39,
-          "open": 11.9,
-          "high": 12.06,
-          "low": 11.26,
-          "volume": 184158181,
-          "volumeM": "184.16M",
-          "is_predicted": false
-        },
-        {
-          "date": "2026-11-27",
-          "dateShort": "11/27",
-          "close": 12.85,
-          "open": 11.79,
-          "high": 12.92,
-          "low": 11.69,
-          "volume": 208611023,
-          "volumeM": "208.61M",
-          "is_predicted": false
-        },
-        {
-          "date": "2026-11-30",
-          "dateShort": "11/30",
-          "close": 15.81,
-          "open": 14.77,
-          "high": 15.88,
-          "low": 14.24,
-          "volume": 261782711,
-          "volumeM": "261.78M",
-          "is_predicted": false
-        },
-        {
-          "date": "2026-12-01",
-          "dateShort": "12/01",
-          "close": 16.43,
-          "open": 16.96,
-          "high": 18.23,
-          "low": 16.04,
-          "volume": 332861289,
-          "volumeM": "332.86M",
-          "is_predicted": false
-        },
-        {
-          "date": "2026-12-02",
-          "dateShort": "12/02",
-          "close": 17.18,
-          "open": 18.1,
-          "high": 18.1,
-          "low": 16.86,
-          "volume": 183367588,
-          "volumeM": "183.37M",
-          "is_predicted": false
-        },
-        {
-          "date": "2026-12-03",
-          "dateShort": "12/03",
-          "close": 18.49,
-          "open": 17.51,
-          "high": 19.24,
-          "low": 17.51,
-          "volume": 171360090,
-          "volumeM": "171.36M",
-          "is_predicted": false
-        },
-        {
-          "date": "2026-12-04",
-          "dateShort": "12/04",
-          "close": 16.24,
-          "open": 20.8,
-          "high": 20.88,
-          "low": 16.03,
-          "volume": 310498563,
-          "volumeM": "310.5M",
-          "is_predicted": false
-        },
-        {
-          "date": "2026-12-07",
-          "dateShort": "12/07",
-          "close": 15.72,
-          "open": 15.38,
-          "high": 16.3,
-          "low": 15.28,
-          "volume": 147781967,
-          "volumeM": "147.78M",
-          "is_predicted": false
-        },
-        {
-          "date": "2026-12-09",
-          "dateShort": "12/09",
-          "close": 15.39,
-          "open": 15.46,
-          "high": 16.01,
-          "low": 15.2,
-          "volume": 89520031,
-          "volumeM": "89.52M",
-          "is_predicted": false
-        }
-      ]
-    },
-    {
-      "code": "00005",
-      "symbol": "0005.HK",
-      "name": "匯豐控股",
-      "prices": [
-        {
-          "date": "2026-11-26",
-          "dateShort": "11/26",
-          "close": 128.4,
-          "open": 128.9,
-          "high": 130.0,
-          "low": 128.2,
-          "volume": 10967184,
-          "volumeM": "10.97M",
-          "is_predicted": false
-        },
-        {
-          "date": "2026-11-27",
-          "dateShort": "11/27",
-          "close": 129.9,
-          "open": 128.9,
-          "high": 130.4,
-          "low": 128.5,
-          "volume": 10865598,
-          "volumeM": "10.87M",
-          "is_predicted": false
-        },
-        {
-          "date": "2026-11-30",
-          "dateShort": "11/30",
-          "close": 130.5,
-          "open": 131.3,
-          "high": 131.7,
-          "low": 130.2,
-          "volume": 7921535,
-          "volumeM": "7.92M",
-          "is_predicted": false
-        },
-        {
-          "date": "2026-12-01",
-          "dateShort": "12/01",
-          "close": 129.9,
-          "open": 128.7,
-          "high": 130.3,
-          "low": 128.5,
-          "volume": 6526034,
-          "volumeM": "6.53M",
-          "is_predicted": false
-        },
-        {
-          "date": "2026-12-02",
-          "dateShort": "12/02",
-          "close": 130.8,
-          "open": 130.3,
-          "high": 131.0,
-          "low": 129.7,
-          "volume": 4995697,
-          "volumeM": "5.0M",
-          "is_predicted": false
-        },
-        {
-          "date": "2026-12-03",
-          "dateShort": "12/03",
-          "close": 132.2,
-          "open": 131.8,
-          "high": 132.7,
-          "low": 131.2,
-          "volume": 7498652,
-          "volumeM": "7.5M",
-          "is_predicted": false
-        },
-        {
-          "date": "2026-12-04",
-          "dateShort": "12/04",
-          "close": 129.2,
-          "open": 131.6,
-          "high": 133.1,
-          "low": 128.1,
-          "volume": 24004316,
-          "volumeM": "24.0M",
-          "is_predicted": false
-        },
-        {
-          "date": "2026-12-07",
-          "dateShort": "12/07",
-          "close": 128.5,
-          "open": 129.2,
-          "high": 130.0,
-          "low": 127.2,
-          "volume": 14805100,
-          "volumeM": "14.81M",
-          "is_predicted": false
-        },
-        {
-          "date": "2026-12-08",
-          "dateShort": "12/08",
-          "close": 129.0,
-          "open": 128.1,
-          "high": 129.0,
-          "low": 127.7,
-          "volume": 5092426,
-          "volumeM": "5.09M",
-          "is_predicted": false
-        },
-        {
-          "date": "2026-12-09",
-          "dateShort": "12/09",
-          "close": 127.2,
-          "open": 128.0,
-          "high": 128.0,
-          "low": 124.5,
-          "volume": 11005792,
-          "volumeM": "11.01M",
+          "volume": 26741057,
+          "volumeM": "26.74M",
           "is_predicted": false
         }
       ]
@@ -2334,12 +2100,246 @@
         {
           "date": "2026-12-09",
           "dateShort": "12/09",
-          "close": 77.2,
+          "close": 77.3,
           "open": 76.75,
           "high": 77.9,
           "low": 75.95,
-          "volume": 18083942,
-          "volumeM": "18.08M",
+          "volume": 19483799,
+          "volumeM": "19.48M",
+          "is_predicted": false
+        }
+      ]
+    },
+    {
+      "code": "00005",
+      "symbol": "0005.HK",
+      "name": "匯豐控股",
+      "prices": [
+        {
+          "date": "2026-11-26",
+          "dateShort": "11/26",
+          "close": 128.4,
+          "open": 128.9,
+          "high": 130.0,
+          "low": 128.2,
+          "volume": 10967184,
+          "volumeM": "10.97M",
+          "is_predicted": false
+        },
+        {
+          "date": "2026-11-27",
+          "dateShort": "11/27",
+          "close": 129.9,
+          "open": 128.9,
+          "high": 130.4,
+          "low": 128.5,
+          "volume": 10865598,
+          "volumeM": "10.87M",
+          "is_predicted": false
+        },
+        {
+          "date": "2026-11-30",
+          "dateShort": "11/30",
+          "close": 130.5,
+          "open": 131.3,
+          "high": 131.7,
+          "low": 130.2,
+          "volume": 7921535,
+          "volumeM": "7.92M",
+          "is_predicted": false
+        },
+        {
+          "date": "2026-12-01",
+          "dateShort": "12/01",
+          "close": 129.9,
+          "open": 128.7,
+          "high": 130.3,
+          "low": 128.5,
+          "volume": 6526034,
+          "volumeM": "6.53M",
+          "is_predicted": false
+        },
+        {
+          "date": "2026-12-02",
+          "dateShort": "12/02",
+          "close": 130.8,
+          "open": 130.3,
+          "high": 131.0,
+          "low": 129.7,
+          "volume": 4995697,
+          "volumeM": "5.0M",
+          "is_predicted": false
+        },
+        {
+          "date": "2026-12-03",
+          "dateShort": "12/03",
+          "close": 132.2,
+          "open": 131.8,
+          "high": 132.7,
+          "low": 131.2,
+          "volume": 7498652,
+          "volumeM": "7.5M",
+          "is_predicted": false
+        },
+        {
+          "date": "2026-12-04",
+          "dateShort": "12/04",
+          "close": 129.2,
+          "open": 131.6,
+          "high": 133.1,
+          "low": 128.1,
+          "volume": 24004316,
+          "volumeM": "24.0M",
+          "is_predicted": false
+        },
+        {
+          "date": "2026-12-07",
+          "dateShort": "12/07",
+          "close": 128.5,
+          "open": 129.2,
+          "high": 130.0,
+          "low": 127.2,
+          "volume": 14805100,
+          "volumeM": "14.81M",
+          "is_predicted": false
+        },
+        {
+          "date": "2026-12-08",
+          "dateShort": "12/08",
+          "close": 129.0,
+          "open": 128.1,
+          "high": 129.0,
+          "low": 127.7,
+          "volume": 5092426,
+          "volumeM": "5.09M",
+          "is_predicted": false
+        },
+        {
+          "date": "2026-12-09",
+          "dateShort": "12/09",
+          "close": 127.4,
+          "open": 128.0,
+          "high": 128.0,
+          "low": 124.5,
+          "volume": 11690380,
+          "volumeM": "11.69M",
+          "is_predicted": false
+        }
+      ]
+    },
+    {
+      "code": "07709",
+      "symbol": "7709.HK",
+      "name": "ＸＬ二南方海力士",
+      "prices": [
+        {
+          "date": "2026-11-25",
+          "dateShort": "11/25",
+          "close": 10.8,
+          "open": 11.75,
+          "high": 12.04,
+          "low": 10.52,
+          "volume": 301227894,
+          "volumeM": "301.23M",
+          "is_predicted": false
+        },
+        {
+          "date": "2026-11-26",
+          "dateShort": "11/26",
+          "close": 11.39,
+          "open": 11.9,
+          "high": 12.06,
+          "low": 11.26,
+          "volume": 184158181,
+          "volumeM": "184.16M",
+          "is_predicted": false
+        },
+        {
+          "date": "2026-11-27",
+          "dateShort": "11/27",
+          "close": 12.85,
+          "open": 11.79,
+          "high": 12.92,
+          "low": 11.69,
+          "volume": 208611023,
+          "volumeM": "208.61M",
+          "is_predicted": false
+        },
+        {
+          "date": "2026-11-30",
+          "dateShort": "11/30",
+          "close": 15.81,
+          "open": 14.77,
+          "high": 15.88,
+          "low": 14.24,
+          "volume": 261782711,
+          "volumeM": "261.78M",
+          "is_predicted": false
+        },
+        {
+          "date": "2026-12-01",
+          "dateShort": "12/01",
+          "close": 16.43,
+          "open": 16.96,
+          "high": 18.23,
+          "low": 16.04,
+          "volume": 332861289,
+          "volumeM": "332.86M",
+          "is_predicted": false
+        },
+        {
+          "date": "2026-12-02",
+          "dateShort": "12/02",
+          "close": 17.18,
+          "open": 18.1,
+          "high": 18.1,
+          "low": 16.86,
+          "volume": 183367588,
+          "volumeM": "183.37M",
+          "is_predicted": false
+        },
+        {
+          "date": "2026-12-03",
+          "dateShort": "12/03",
+          "close": 18.49,
+          "open": 17.51,
+          "high": 19.24,
+          "low": 17.51,
+          "volume": 171360090,
+          "volumeM": "171.36M",
+          "is_predicted": false
+        },
+        {
+          "date": "2026-12-04",
+          "dateShort": "12/04",
+          "close": 16.24,
+          "open": 20.8,
+          "high": 20.88,
+          "low": 16.03,
+          "volume": 310498563,
+          "volumeM": "310.5M",
+          "is_predicted": false
+        },
+        {
+          "date": "2026-12-07",
+          "dateShort": "12/07",
+          "close": 15.72,
+          "open": 15.38,
+          "high": 16.3,
+          "low": 15.28,
+          "volume": 147781967,
+          "volumeM": "147.78M",
+          "is_predicted": false
+        },
+        {
+          "date": "2026-12-09",
+          "dateShort": "12/09",
+          "close": 15.41,
+          "open": 15.46,
+          "high": 16.01,
+          "low": 15.2,
+          "volume": 90946031,
+          "volumeM": "90.95M",
           "is_predicted": false
         }
       ]
