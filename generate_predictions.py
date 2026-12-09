@@ -14,9 +14,14 @@ import io
 import requests
 import pandas as pd
 import yfinance as yf
+from concurrent.futures import ThreadPoolExecutor, TimeoutError as FuturesTimeoutError
 from datetime import datetime, timedelta
 from pathlib import Path
 from openai import OpenAI
+
+# Force line-buffered/unbuffered output even if invoked without `python -u`
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(line_buffering=True)
 
 # ── OpenRouter Configuration ──────────────────────────────────────────────────
 OPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY", "")
@@ -29,7 +34,25 @@ def get_openrouter_client():
     return OpenAI(
         base_url="https://openrouter.ai/api/v1",
         api_key=OPENROUTER_API_KEY,
+        max_retries=0,   # Prevent hidden 3x SDK retry multiplication
+        timeout=25.0,    # Fail fast if @preset/free provider stalls
     )
+
+
+def _fetch_yf_hist(symbol, period):
+    return yf.Ticker(symbol).history(period=period)
+
+
+def safe_yf_history(symbol, period="15d", timeout_sec=15):
+    """Wraps yfinance history() in a hard thread timeout so CI never hangs."""
+    executor = ThreadPoolExecutor(max_workers=1)
+    future = executor.submit(_fetch_yf_hist, symbol, period)
+    try:
+        return future.result(timeout=timeout_sec)
+    except FuturesTimeoutError:
+        raise TimeoutError(f"Yahoo Finance timed out after {timeout_sec}s for {symbol}")
+    finally:
+        executor.shutdown(wait=False, cancel_futures=True)
 
 
 def load_existing_database():
@@ -41,16 +64,16 @@ def load_existing_database():
             data = json.load(f)
             return data.get("stocks", {})
     except Exception as e:
-        print(f"⚠️ Failed to load existing database: {e}")
+        print(f"⚠️ Failed to load existing database: {e}", flush=True)
         return {}
 
 
 def build_name_mapping():
     """Downloads securities lists from HKEX or returns a fallback dictionary."""
     HKEX_XLSX = "https://www.hkex.com.hk/chi/services/trading/securities/securitieslists/ListOfSecurities_c.xlsx"
-    print("📥 Downloading HKEX securities list...")
+    print("📥 Downloading HKEX securities list...", flush=True)
     try:
-        resp = requests.get(HKEX_XLSX, headers={"User-Agent": "Mozilla/5.0"}, timeout=60)
+        resp = requests.get(HKEX_XLSX, headers={"User-Agent": "Mozilla/5.0"}, timeout=(10, 30))
         resp.raise_for_status()
         df = pd.read_excel(io.BytesIO(resp.content), engine="openpyxl", header=2)
         df.columns = df.columns.str.strip()
@@ -59,20 +82,20 @@ def build_name_mapping():
         df["股份名稱"] = df["股份名稱"].astype(str).str.strip()
         return dict(zip(df["股份代號"], df["股份名稱"]))
     except Exception as e:
-        print(f"⚠️ HKEX download failed: {e}")
+        print(f"⚠️ HKEX download failed: {e}", flush=True)
         return {}
 
 
 def fetch_etnet_codes():
     ETNET_URL = "https://www.etnet.com.hk/mobile/tc/stocks/top50.php?subtype=turnover"
-    print("📡 Fetching ETNet Top50...")
+    print("📡 Fetching ETNet Top50...", flush=True)
     headers = {"User-Agent": "Mozilla/5.0"}
     try:
-        resp = requests.get(ETNET_URL, headers=headers, timeout=30)
+        resp = requests.get(ETNET_URL, headers=headers, timeout=(10, 20))
         resp.raise_for_status()
         html = resp.text
     except Exception as e:
-        print(f"❌ ETNet fetch failed: {e}")
+        print(f"❌ ETNet fetch failed: {e}", flush=True)
         return []
 
     pattern = r'quote\.php\?code=["\']?([0-9]{4,6})["\']?'
@@ -93,9 +116,8 @@ def fetch_yahoo_prices(codes, name_mapping):
         symbol = f"{yahoo_code}.HK"
         name = name_mapping.get(code, symbol)
         try:
-            print(f"📊 Fetching Yahoo Finance history for {symbol}...")
-            ticker = yf.Ticker(symbol)
-            hist = ticker.history(period="15d")
+            print(f"📊 Fetching Yahoo Finance history for {symbol}...", flush=True)
+            hist = safe_yf_history(symbol, period="15d", timeout_sec=15)
             if hist.empty:
                 results.append({"code": code, "name": name, "symbol": symbol, "prices": []})
                 continue
@@ -126,7 +148,9 @@ def fetch_yahoo_prices(codes, name_mapping):
                 })
             results.append({"code": code, "name": name, "symbol": symbol, "prices": rows})
         except Exception as e:
-            print(f"❌ Yahoo Finance fetch failed for {symbol}: {e}")
+            print(f"❌ Yahoo Finance fetch failed for {symbol}: {e}", flush=True)
+            results.append({"code": code, "name": name, "symbol": symbol, "prices": []})
+        time.sleep(0.3)
     return results
 
 
@@ -137,7 +161,7 @@ def fetch_sina_realtime(codes, name_mapping):
     codes_5 = [c.zfill(5) for c in codes]
     sina_codes = ",".join(f"hk{c}" for c in codes_5)
     url = f"https://hq.sinajs.cn/list={sina_codes}"
-    print("📡 Fetching Sina Finance real-time quotes...")
+    print("📡 Fetching Sina Finance real-time quotes...", flush=True)
     try:
         resp = requests.get(
             url,
@@ -145,12 +169,12 @@ def fetch_sina_realtime(codes, name_mapping):
                 "Referer": "https://finance.sina.com.cn",
                 "User-Agent": "Mozilla/5.0",
             },
-            timeout=15,
+            timeout=(5, 15),
         )
         resp.encoding = "gbk"
         resp.raise_for_status()
     except Exception as e:
-        print(f"⚠️ Sina request failed: {e}")
+        print(f"⚠️ Sina request failed: {e}", flush=True)
         return {}
 
     result_map = {}
@@ -189,10 +213,10 @@ def fetch_sina_realtime(codes, name_mapping):
                 "is_predicted": False,
             }
         except (ValueError, IndexError) as e:
-            print(f"  ⚠️ Sina parse failed for {code}: {e}")
+            print(f"  ⚠️ Sina parse failed for {code}: {e}", flush=True)
             continue
 
-    print(f"  → Got {len(result_map)} real-time quotes from Sina")
+    print(f"  → Got {len(result_map)} real-time quotes from Sina", flush=True)
     return result_map
 
 
@@ -206,8 +230,7 @@ def fetch_global_indices():
     for ticker, info in indices.items():
         try:
             time.sleep(0.5)
-            obj = yf.Ticker(ticker)
-            hist = obj.history(period="5d").dropna(subset=["Close"])
+            hist = safe_yf_history(ticker, period="5d", timeout_sec=15).dropna(subset=["Close"])
             if len(hist) >= 2:
                 close_today = round(float(hist["Close"].iloc[-1]), 2)
                 close_yesterday = round(float(hist["Close"].iloc[-2]), 2)
@@ -222,22 +245,22 @@ def fetch_global_indices():
                     "pct": pct,
                     "isPositive": change >= 0,
                 }
-                print(f"📈 {ticker}: {close_today} ({change:+.2f}, {pct:+.2f}%)")
+                print(f"📈 {ticker}: {close_today} ({change:+.2f}, {pct:+.2f}%)", flush=True)
             else:
-                print(f"⚠️ {ticker}: insufficient data ({len(hist)} rows)")
+                print(f"⚠️ {ticker}: insufficient data ({len(hist)} rows)", flush=True)
         except Exception as e:
-            print(f"⚠️ Failed to fetch index {ticker}: {e}")
-    print(f"✅ Indices fetched: {list(results.keys())}")
+            print(f"⚠️ Failed to fetch index {ticker}: {e}", flush=True)
+    print(f"✅ Indices fetched: {list(results.keys())}", flush=True)
     return results
 
 
 def call_openrouter_vector_engine(history_rows, stock_code):
     if not OPENROUTER_API_KEY:
-        print("⚠️ OPENROUTER_API_KEY is not defined.")
+        print("⚠️ OPENROUTER_API_KEY is not defined.", flush=True)
         return None, "持有"
 
     if not history_rows:
-        print(f"⚠️ [{stock_code}] No historical rows available for AI prediction.")
+        print(f"⚠️ [{stock_code}] No historical rows available for AI prediction.", flush=True)
         return None, "持有"
 
     segments = []
@@ -273,7 +296,7 @@ def call_openrouter_vector_engine(history_rows, stock_code):
     )
 
     client = get_openrouter_client()
-    max_attempts = 3
+    max_attempts = 2
 
     for attempt in range(1, max_attempts + 1):
         try:
@@ -281,8 +304,7 @@ def call_openrouter_vector_engine(history_rows, stock_code):
                 model=AI_MODEL_ID,
                 messages=[{"role": "user", "content": prompt}],
                 temperature=0.2,
-                max_tokens=8000,
-                timeout=60,
+                max_tokens=4000,
                 extra_body={"reasoning": {"effort": "low"}},
             )
             msg = response.choices[0].message
@@ -294,7 +316,8 @@ def call_openrouter_vector_engine(history_rows, stock_code):
             if not raw:
                 print(
                     f"⚠️ [{stock_code}] Attempt {attempt}/{max_attempts}: empty content "
-                    f"(model={getattr(response, 'model', 'unknown')})"
+                    f"(model={getattr(response, 'model', 'unknown')})",
+                    flush=True,
                 )
                 time.sleep(1.5)
                 continue
@@ -312,7 +335,8 @@ def call_openrouter_vector_engine(history_rows, stock_code):
             if start_idx == -1 or end_idx == -1 or end_idx <= start_idx:
                 print(
                     f"⚠️ [{stock_code}] Attempt {attempt}/{max_attempts}: no JSON found "
-                    f"(model={getattr(response, 'model', 'unknown')}) -> {raw[:100]!r}"
+                    f"(model={getattr(response, 'model', 'unknown')}) -> {raw[:100]!r}",
+                    flush=True,
                 )
                 time.sleep(1.5)
                 continue
@@ -362,21 +386,23 @@ def call_openrouter_vector_engine(history_rows, stock_code):
                     "is_predicted": True,
                 })
 
-            print(f"✅ [{stock_code}] AI generated via {getattr(response, 'model', AI_MODEL_ID)}")
+            print(f"✅ [{stock_code}] AI generated via {getattr(response, 'model', AI_MODEL_ID)}", flush=True)
             return normalised, recommendation
         except Exception as e:
-            print(f"❌ [{stock_code}] Attempt {attempt}/{max_attempts} error: {e}")
+            print(f"❌ [{stock_code}] Attempt {attempt}/{max_attempts} error: {e}", flush=True)
             time.sleep(1.5)
 
     return None, "持有"
 
 
 def main():
+    start_ts = time.time()
+    print(f"🚀 Pipeline started at {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}", flush=True)
     existing_stocks = load_existing_database()
 
     codes = fetch_etnet_codes()
     if not codes:
-        print("❌ Scraper failed to fetch active stock codes.")
+        print("❌ Scraper failed to fetch active stock codes.", flush=True)
         sys.exit(1)
 
     name_mapping = build_name_mapping()
@@ -390,7 +416,7 @@ def main():
     # Step 3: Get Yahoo Finance historical data (10 days)
     stocks_data = fetch_yahoo_prices(codes, name_mapping)
     if not stocks_data:
-        print("❌ Scraper failed to fetch pricing rows.")
+        print("❌ Scraper failed to fetch pricing rows.", flush=True)
         sys.exit(1)
 
     final_predictions_db = {}
@@ -403,7 +429,7 @@ def main():
             sina_name = sina_today[code].get("name", "")
             if sina_name and sina_name != stock["symbol"]:
                 name = sina_name
-            print(f"  ℹ️  {code}: using Yahoo close={history[-1]['close'] if history else 'N/A'} (Sina name={name})")
+            print(f"  ℹ️  {code}: using Yahoo close={history[-1]['close'] if history else 'N/A'} (Sina name={name})", flush=True)
 
         for row in history:
             row["is_predicted"] = False
@@ -455,12 +481,12 @@ def main():
     payload = {"stocks": final_predictions_db, "indices": indices}
     raw_json = json.dumps(payload, ensure_ascii=False, indent=2)
     if "NaN" in raw_json or "Infinity" in raw_json:
-        print("❌ CRITICAL: NaN/Infinity detected in JSON output! Attempting to clean...")
+        print("❌ CRITICAL: NaN/Infinity detected in JSON output! Attempting to clean...", flush=True)
         raw_json = raw_json.replace(": NaN", ": null").replace(": Infinity", ": null")
 
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
         f.write(raw_json)
-    print(f"✅ Telemetry database merged cleanly with past projections → {OUTPUT_FILE}")
+    print(f"✅ Telemetry database merged cleanly with past projections → {OUTPUT_FILE}", flush=True)
 
     # ── Save to history ─────────────────────────────────────────────────────────
     HISTORY_DIR = Path("public/data/history")
@@ -491,10 +517,10 @@ def main():
     with open(history_file, "w", encoding="utf-8") as f:
         hist_json = json.dumps(history_data, ensure_ascii=False, indent=2)
         if "NaN" in hist_json or "Infinity" in hist_json:
-            print("⚠️ NaN in history JSON, cleaning...")
+            print("⚠️ NaN in history JSON, cleaning...", flush=True)
             hist_json = hist_json.replace(": NaN", ": null").replace(": Infinity", ": null")
         f.write(hist_json)
-    print(f"   ✅ History snapshot: {history_file}")
+    print(f"   ✅ History snapshot: {history_file}", flush=True)
 
     # Update manifest
     manifest_file = HISTORY_DIR / "manifest.json"
@@ -545,7 +571,7 @@ def main():
 
     with open(manifest_file, "w", encoding="utf-8") as f:
         json.dump(existing_manifest, f, ensure_ascii=False)
-    print("   ✅ Manifest updated")
+    print(f"   ✅ Manifest updated (total runtime: {time.time() - start_ts:.1f}s)", flush=True)
 
 
 if __name__ == "__main__":
