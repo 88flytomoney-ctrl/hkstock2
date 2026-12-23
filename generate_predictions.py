@@ -87,11 +87,26 @@ def build_name_mapping():
 
 
 def fetch_etnet_codes():
+    ETNET_BASE = "https://www.etnet.com.hk/mobile/tc/stocks/"
     ETNET_URL = "https://www.etnet.com.hk/mobile/tc/stocks/top50.php?subtype=turnover"
     print("📡 Fetching ETNet Top50...", flush=True)
-    headers = {"User-Agent": "Mozilla/5.0"}
+    headers = {
+        "User-Agent": (
+            "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) "
+            "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 "
+            "Mobile/15E148 Safari/604.1"
+        ),
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "zh-HK,zh-TW;q=0.9,zh;q=0.8,en;q=0.7",
+        "Referer": ETNET_BASE,
+        "Connection": "keep-alive",
+        "Upgrade-Insecure-Requests": "1",
+    }
     try:
-        resp = requests.get(ETNET_URL, headers=headers, timeout=(10, 20))
+        session = requests.Session()
+        # Warm up session cookies on the parent page before requesting top50.php
+        session.get(ETNET_BASE, headers=headers, timeout=(10, 20))
+        resp = session.get(ETNET_URL, headers=headers, timeout=(10, 20))
         resp.raise_for_status()
         html = resp.text
     except Exception as e:
