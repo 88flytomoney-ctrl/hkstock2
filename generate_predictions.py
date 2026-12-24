@@ -88,6 +88,7 @@ def build_name_mapping():
 
 
 def fetch_etnet_codes():
+    # ── Primary: ETNet Top50 (via curl_cffi) ───────────────────────────────────
     ETNET_BASE = "https://www.etnet.com.hk/mobile/tc/stocks/"
     ETNET_URL = "https://www.etnet.com.hk/mobile/tc/stocks/top50.php?subtype=turnover"
     print("📡 Fetching ETNet Top50 (curl_cffi)...", flush=True)
@@ -102,19 +103,55 @@ def fetch_etnet_codes():
             timeout=20,
         )
         resp.raise_for_status()
-        html = resp.text
+        pattern = r'quote\.php\?code=["\']?([0-9]{4,6})["\']?'
+        raw_codes = re.findall(pattern, resp.text, re.IGNORECASE)
+        seen, codes = set(), []
+        for code in raw_codes:
+            if not code.startswith("8") and code not in seen:
+                seen.add(code)
+                codes.append(code.zfill(5))
+        if codes:
+            print(f"✅ ETNet returned {len(codes[:LIMIT])} codes: {codes[:LIMIT]}", flush=True)
+            return codes[:LIMIT]
+        print("⚠️ ETNet returned 0 codes, trying AAStocks fallback...", flush=True)
     except Exception as e:
-        print(f"❌ ETNet fetch failed: {e}", flush=True)
-        return []
+        print(f"⚠️ ETNet fetch failed ({e}), trying AAStocks fallback...", flush=True)
 
-    pattern = r'quote\.php\?code=["\']?([0-9]{4,6})["\']?'
-    raw_codes = re.findall(pattern, html, re.IGNORECASE)
-    seen, codes = set(), []
-    for code in raw_codes:
-        if not code.startswith("8") and code not in seen:
-            seen.add(code)
-            codes.append(code.zfill(5))
-    return codes[:LIMIT]
+    # ── Fallback: AAStocks Top 20 Turnover (via curl_cffi) ─────────────────────
+    AASTOCKS_URL = "https://www.aastocks.com/tc/stocks/market/top-rank/stock?type=T&t=4&s=&o=1&p="
+    print("📡 Fetching AAStocks Top 20 Turnover fallback...", flush=True)
+    try:
+        resp = cffi_requests.get(
+            AASTOCKS_URL,
+            impersonate="chrome",
+            headers={
+                "Accept-Language": "zh-HK,zh-TW;q=0.9,zh;q=0.8,en;q=0.7",
+                "Referer": "https://www.aastocks.com/tc/stocks/market/top-rank/stock",
+            },
+            timeout=20,
+        )
+        resp.raise_for_status()
+        html = resp.text
+
+        # Match AAStocks quote links (symbol=00700 or /quote/00700)
+        raw_codes = re.findall(
+            r'(?:symbol=|/quote/)([0-9]{4,5})(?:[^0-9]|$)',
+            html,
+            re.IGNORECASE,
+        )
+        seen, codes = set(), []
+        for code in raw_codes:
+            if not code.startswith("8") and code not in seen:
+                seen.add(code)
+                codes.append(code.zfill(5))
+        if codes:
+            print(f"✅ AAStocks fallback returned {len(codes[:LIMIT])} codes: {codes[:LIMIT]}", flush=True)
+            return codes[:LIMIT]
+        print("❌ AAStocks fallback returned 0 codes.", flush=True)
+        return []
+    except Exception as e:
+        print(f"❌ AAStocks fallback failed: {e}", flush=True)
+        return []
 
 
 def fetch_yahoo_prices(codes, name_mapping):
