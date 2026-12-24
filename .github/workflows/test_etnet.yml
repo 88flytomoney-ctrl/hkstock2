@@ -1,0 +1,36 @@
+name: Test ETNet curl_cffi
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test-etnet:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install curl_cffi
+        run: pip install curl_cffi
+
+      - name: Test ETNet Top50 fetch
+        run: |
+          python -c '
+          import re
+          from curl_cffi import requests
+
+          url = "https://www.etnet.com.hk/mobile/tc/stocks/top50.php?subtype=turnover"
+          resp = requests.get(
+              url,
+              impersonate="chrome120",
+              headers={"Accept-Language": "zh-HK,zh-TW;q=0.9,zh;q=0.8,en;q=0.7"},
+              timeout=20,
+          )
+          print("HTTP status:", resp.status_code)
+          print("HTML length:", len(resp.text))
+          codes = re.findall(r"quote\.php\?code=[\"\x27]?([0-9]{4,6})[\"\x27]?", resp.text, re.I)
+          unique_codes = list(dict.fromkeys([c.zfill(5) for c in codes if not c.startswith("8")]))
+          print("Extracted codes:", unique_codes[:10])
+          '
