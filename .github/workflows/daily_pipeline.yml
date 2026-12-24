@@ -30,7 +30,7 @@ jobs:
 
       - name: Install Python deps
         run: |
-          pip install requests pandas tushare openpyxl openai yfinance -q
+          pip install requests pandas tushare openpyxl openai yfinance curl_cffi -q
 
       - name: Scrape ETNet + Fetch prices
         env:
