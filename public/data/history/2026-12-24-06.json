@@ -1,126 +1,9 @@
 {
-  "generatedAt": "2026-12-24 06:36:26",
+  "generatedAt": "2026-12-24 06:40:25",
   "generatedDate": "2026-12-24",
   "generatedTime": "06:00",
   "stockCount": 20,
   "stocks": [
-    {
-      "code": "03033",
-      "symbol": "3033.HK",
-      "name": "南方恒生科技",
-      "prices": [
-        {
-          "date": "2026-12-09",
-          "dateShort": "12/09",
-          "close": 3.45,
-          "open": 3.44,
-          "high": 3.47,
-          "low": 3.42,
-          "volume": 3422451654,
-          "volumeM": "3422.45M",
-          "is_predicted": false
-        },
-        {
-          "date": "2026-12-10",
-          "dateShort": "12/10",
-          "close": 3.48,
-          "open": 3.43,
-          "high": 3.53,
-          "low": 3.43,
-          "volume": 3022036014,
-          "volumeM": "3022.04M",
-          "is_predicted": false
-        },
-        {
-          "date": "2026-12-11",
-          "dateShort": "12/11",
-          "close": 3.48,
-          "open": 3.39,
-          "high": 3.5,
-          "low": 3.38,
-          "volume": 3919947817,
-          "volumeM": "3919.95M",
-          "is_predicted": false
-        },
-        {
-          "date": "2026-12-14",
-          "dateShort": "12/14",
-          "close": 3.56,
-          "open": 3.54,
-          "high": 3.59,
-          "low": 3.52,
-          "volume": 3962818145,
-          "volumeM": "3962.82M",
-          "is_predicted": false
-        },
-        {
-          "date": "2026-12-15",
-          "dateShort": "12/15",
-          "close": 3.52,
-          "open": 3.51,
-          "high": 3.54,
-          "low": 3.5,
-          "volume": 2986482239,
-          "volumeM": "2986.48M",
-          "is_predicted": false
-        },
-        {
-          "date": "2026-12-16",
-          "dateShort": "12/16",
-          "close": 3.48,
-          "open": 3.48,
-          "high": 3.5,
-          "low": 3.42,
-          "volume": 3191171236,
-          "volumeM": "3191.17M",
-          "is_predicted": false
-        },
-        {
-          "date": "2026-12-17",
-          "dateShort": "12/17",
-          "close": 3.49,
-          "open": 3.48,
-          "high": 3.51,
-          "low": 3.46,
-          "volume": 3215448960,
-          "volumeM": "3215.45M",
-          "is_predicted": false
-        },
-        {
-          "date": "2026-12-18",
-          "dateShort": "12/18",
-          "close": 3.48,
-          "open": 3.48,
-          "high": 3.48,
-          "low": 3.48,
-          "volume": 0,
-          "volumeM": "0.0M",
-          "is_predicted": false
-        },
-        {
-          "date": "2026-12-22",
-          "dateShort": "12/22",
-          "close": 3.49,
-          "open": 3.55,
-          "high": 3.57,
-          "low": 3.47,
-          "volume": 3849816726,
-          "volumeM": "3849.82M",
-          "is_predicted": false
-        },
-        {
-          "date": "2026-12-24",
-          "dateShort": "12/24",
-          "close": 3.55,
-          "open": 3.51,
-          "high": 3.57,
-          "low": 3.5,
-          "volume": 1497158000,
-          "volumeM": "1497.16M",
-          "is_predicted": false
-        }
-      ]
-    },
     {
       "code": "02800",
       "symbol": "2800.HK",
@@ -234,6 +117,123 @@
           "low": 22.68,
           "volume": 216763501,
           "volumeM": "216.76M",
+          "is_predicted": false
+        }
+      ]
+    },
+    {
+      "code": "03033",
+      "symbol": "3033.HK",
+      "name": "南方恒生科技",
+      "prices": [
+        {
+          "date": "2026-12-09",
+          "dateShort": "12/09",
+          "close": 3.45,
+          "open": 3.44,
+          "high": 3.47,
+          "low": 3.42,
+          "volume": 3422451654,
+          "volumeM": "3422.45M",
+          "is_predicted": false
+        },
+        {
+          "date": "2026-12-10",
+          "dateShort": "12/10",
+          "close": 3.48,
+          "open": 3.43,
+          "high": 3.53,
+          "low": 3.43,
+          "volume": 3022036014,
+          "volumeM": "3022.04M",
+          "is_predicted": false
+        },
+        {
+          "date": "2026-12-11",
+          "dateShort": "12/11",
+          "close": 3.48,
+          "open": 3.39,
+          "high": 3.5,
+          "low": 3.38,
+          "volume": 3919947817,
+          "volumeM": "3919.95M",
+          "is_predicted": false
+        },
+        {
+          "date": "2026-12-14",
+          "dateShort": "12/14",
+          "close": 3.56,
+          "open": 3.54,
+          "high": 3.59,
+          "low": 3.52,
+          "volume": 3962818145,
+          "volumeM": "3962.82M",
+          "is_predicted": false
+        },
+        {
+          "date": "2026-12-15",
+          "dateShort": "12/15",
+          "close": 3.52,
+          "open": 3.51,
+          "high": 3.54,
+          "low": 3.5,
+          "volume": 2986482239,
+          "volumeM": "2986.48M",
+          "is_predicted": false
+        },
+        {
+          "date": "2026-12-16",
+          "dateShort": "12/16",
+          "close": 3.48,
+          "open": 3.48,
+          "high": 3.5,
+          "low": 3.42,
+          "volume": 3191171236,
+          "volumeM": "3191.17M",
+          "is_predicted": false
+        },
+        {
+          "date": "2026-12-17",
+          "dateShort": "12/17",
+          "close": 3.49,
+          "open": 3.48,
+          "high": 3.51,
+          "low": 3.46,
+          "volume": 3215448960,
+          "volumeM": "3215.45M",
+          "is_predicted": false
+        },
+        {
+          "date": "2026-12-18",
+          "dateShort": "12/18",
+          "close": 3.48,
+          "open": 3.48,
+          "high": 3.48,
+          "low": 3.48,
+          "volume": 0,
+          "volumeM": "0.0M",
+          "is_predicted": false
+        },
+        {
+          "date": "2026-12-22",
+          "dateShort": "12/22",
+          "close": 3.49,
+          "open": 3.55,
+          "high": 3.57,
+          "low": 3.47,
+          "volume": 3849816726,
+          "volumeM": "3849.82M",
+          "is_predicted": false
+        },
+        {
+          "date": "2026-12-24",
+          "dateShort": "12/24",
+          "close": 3.55,
+          "open": 3.51,
+          "high": 3.57,
+          "low": 3.5,
+          "volume": 1497158000,
+          "volumeM": "1497.16M",
           "is_predicted": false
         }
       ]
