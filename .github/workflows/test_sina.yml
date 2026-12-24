@@ -1,0 +1,10 @@
+- name: Test Sina HK Top Turnover
+        run: |
+          python -c '
+          import requests
+          url = "https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/Market_Center.getHKStockData?page=1&num=20&sort=amount&asc=0&node=qbgg_hk"
+          r = requests.get(url, headers={"Referer": "https://vip.stock.finance.sina.com.cn/"}, timeout=15)
+          print("HTTP status:", r.status_code)
+          data = r.json()
+          print("Count:", len(data), "Top 5:", [(x.get("symbol"), x.get("name")) for x in data[:5]])
+          '
