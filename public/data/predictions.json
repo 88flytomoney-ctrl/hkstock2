@@ -1,178 +1,5 @@
 {
   "stocks": {
-    "02800": {
-      "name": "盈富基金",
-      "symbol": "2800.HK",
-      "combined_data": [
-        {
-          "date": "2026-12-09",
-          "dateShort": "12/09",
-          "close": 22.64,
-          "open": 22.58,
-          "high": 22.64,
-          "low": 22.46,
-          "volume": 464174634,
-          "volumeM": "464.17M",
-          "is_predicted": false
-        },
-        {
-          "date": "2026-12-10",
-          "dateShort": "12/10",
-          "close": 22.62,
-          "open": 22.64,
-          "high": 22.72,
-          "low": 22.46,
-          "volume": 921961476,
-          "volumeM": "921.96M",
-          "is_predicted": false
-        },
-        {
-          "date": "2026-12-11",
-          "dateShort": "12/11",
-          "close": 22.4,
-          "open": 22.18,
-          "high": 22.48,
-          "low": 22.06,
-          "volume": 827610999,
-          "volumeM": "827.61M",
-          "is_predicted": false
-        },
-        {
-          "date": "2026-12-14",
-          "dateShort": "12/14",
-          "close": 22.5,
-          "open": 22.54,
-          "high": 22.58,
-          "low": 22.42,
-          "volume": 488091285,
-          "volumeM": "488.09M",
-          "is_predicted": false
-        },
-        {
-          "date": "2026-12-15",
-          "dateShort": "12/15",
-          "close": 22.32,
-          "open": 22.28,
-          "high": 22.36,
-          "low": 22.2,
-          "volume": 617264541,
-          "volumeM": "617.26M",
-          "is_predicted": false
-        },
-        {
-          "date": "2026-12-16",
-          "dateShort": "12/16",
-          "close": 22.14,
-          "open": 22.0,
-          "high": 22.18,
-          "low": 21.88,
-          "volume": 690874190,
-          "volumeM": "690.87M",
-          "is_predicted": false
-        },
-        {
-          "date": "2026-12-17",
-          "dateShort": "12/17",
-          "close": 22.04,
-          "open": 22.04,
-          "high": 22.1,
-          "low": 21.92,
-          "volume": 394946885,
-          "volumeM": "394.95M",
-          "is_predicted": false
-        },
-        {
-          "date": "2026-12-18",
-          "dateShort": "12/18",
-          "close": 22.19,
-          "open": 22.19,
-          "high": 22.19,
-          "low": 22.19,
-          "volume": 0,
-          "volumeM": "0.0M",
-          "is_predicted": false
-        },
-        {
-          "date": "2026-12-22",
-          "dateShort": "12/22",
-          "close": 22.44,
-          "open": 22.4,
-          "high": 22.52,
-          "low": 22.34,
-          "volume": 404216434,
-          "volumeM": "404.22M",
-          "is_predicted": false
-        },
-        {
-          "date": "2026-12-24",
-          "dateShort": "12/24",
-          "close": 22.86,
-          "open": 22.7,
-          "high": 22.88,
-          "low": 22.68,
-          "volume": 216763501,
-          "volumeM": "216.76M",
-          "is_predicted": false
-        },
-        {
-          "date": "2026-12-25",
-          "dateShort": "🔮 12/25",
-          "open": 22.96,
-          "high": 23.08,
-          "low": 22.92,
-          "close": 23.04,
-          "volume": 189720000,
-          "volumeM": "189.7M",
-          "is_predicted": true
-        },
-        {
-          "date": "2026-12-28",
-          "dateShort": "🔮 12/28",
-          "open": 23.22,
-          "high": 23.4,
-          "low": 23.16,
-          "close": 23.36,
-          "volume": 247850000,
-          "volumeM": "247.8M",
-          "is_predicted": true
-        },
-        {
-          "date": "2026-12-29",
-          "dateShort": "🔮 12/29",
-          "open": 23.48,
-          "high": 23.72,
-          "low": 23.4,
-          "close": 23.68,
-          "volume": 305980000,
-          "volumeM": "306.0M",
-          "is_predicted": true
-        },
-        {
-          "date": "2026-12-30",
-          "dateShort": "🔮 12/30",
-          "open": 23.74,
-          "high": 24.04,
-          "low": 23.62,
-          "close": 23.96,
-          "volume": 364110000,
-          "volumeM": "364.1M",
-          "is_predicted": true
-        },
-        {
-          "date": "2026-12-31",
-          "dateShort": "🔮 12/31",
-          "open": 23.99,
-          "high": 24.36,
-          "low": 23.84,
-          "close": 24.2,
-          "volume": 422240000,
-          "volumeM": "422.2M",
-          "is_predicted": true
-        }
-      ],
-      "has_ai": true,
-      "recommendation": "賣出"
-    },
     "03033": {
       "name": "南方恒生科技",
       "symbol": "3033.HK",
@@ -340,6 +167,179 @@
           "close": 3.6,
           "volume": 1163780000,
           "volumeM": "1163.8M",
+          "is_predicted": true
+        }
+      ],
+      "has_ai": true,
+      "recommendation": "買入"
+    },
+    "02800": {
+      "name": "盈富基金",
+      "symbol": "2800.HK",
+      "combined_data": [
+        {
+          "date": "2026-12-09",
+          "dateShort": "12/09",
+          "close": 22.64,
+          "open": 22.58,
+          "high": 22.64,
+          "low": 22.46,
+          "volume": 464174634,
+          "volumeM": "464.17M",
+          "is_predicted": false
+        },
+        {
+          "date": "2026-12-10",
+          "dateShort": "12/10",
+          "close": 22.62,
+          "open": 22.64,
+          "high": 22.72,
+          "low": 22.46,
+          "volume": 921961476,
+          "volumeM": "921.96M",
+          "is_predicted": false
+        },
+        {
+          "date": "2026-12-11",
+          "dateShort": "12/11",
+          "close": 22.4,
+          "open": 22.18,
+          "high": 22.48,
+          "low": 22.06,
+          "volume": 827610999,
+          "volumeM": "827.61M",
+          "is_predicted": false
+        },
+        {
+          "date": "2026-12-14",
+          "dateShort": "12/14",
+          "close": 22.5,
+          "open": 22.54,
+          "high": 22.58,
+          "low": 22.42,
+          "volume": 488091285,
+          "volumeM": "488.09M",
+          "is_predicted": false
+        },
+        {
+          "date": "2026-12-15",
+          "dateShort": "12/15",
+          "close": 22.32,
+          "open": 22.28,
+          "high": 22.36,
+          "low": 22.2,
+          "volume": 617264541,
+          "volumeM": "617.26M",
+          "is_predicted": false
+        },
+        {
+          "date": "2026-12-16",
+          "dateShort": "12/16",
+          "close": 22.14,
+          "open": 22.0,
+          "high": 22.18,
+          "low": 21.88,
+          "volume": 690874190,
+          "volumeM": "690.87M",
+          "is_predicted": false
+        },
+        {
+          "date": "2026-12-17",
+          "dateShort": "12/17",
+          "close": 22.04,
+          "open": 22.04,
+          "high": 22.1,
+          "low": 21.92,
+          "volume": 394946885,
+          "volumeM": "394.95M",
+          "is_predicted": false
+        },
+        {
+          "date": "2026-12-18",
+          "dateShort": "12/18",
+          "close": 22.19,
+          "open": 22.19,
+          "high": 22.19,
+          "low": 22.19,
+          "volume": 0,
+          "volumeM": "0.0M",
+          "is_predicted": false
+        },
+        {
+          "date": "2026-12-22",
+          "dateShort": "12/22",
+          "close": 22.44,
+          "open": 22.4,
+          "high": 22.52,
+          "low": 22.34,
+          "volume": 404216434,
+          "volumeM": "404.22M",
+          "is_predicted": false
+        },
+        {
+          "date": "2026-12-24",
+          "dateShort": "12/24",
+          "close": 22.86,
+          "open": 22.7,
+          "high": 22.88,
+          "low": 22.68,
+          "volume": 216763501,
+          "volumeM": "216.76M",
+          "is_predicted": false
+        },
+        {
+          "date": "2026-12-25",
+          "dateShort": "🔮 12/25",
+          "open": 22.96,
+          "high": 23.08,
+          "low": 22.92,
+          "close": 23.04,
+          "volume": 189720000,
+          "volumeM": "189.7M",
+          "is_predicted": true
+        },
+        {
+          "date": "2026-12-28",
+          "dateShort": "🔮 12/28",
+          "open": 23.22,
+          "high": 23.4,
+          "low": 23.16,
+          "close": 23.36,
+          "volume": 247850000,
+          "volumeM": "247.8M",
+          "is_predicted": true
+        },
+        {
+          "date": "2026-12-29",
+          "dateShort": "🔮 12/29",
+          "open": 23.48,
+          "high": 23.72,
+          "low": 23.4,
+          "close": 23.68,
+          "volume": 305980000,
+          "volumeM": "306.0M",
+          "is_predicted": true
+        },
+        {
+          "date": "2026-12-30",
+          "dateShort": "🔮 12/30",
+          "open": 23.74,
+          "high": 24.04,
+          "low": 23.62,
+          "close": 23.96,
+          "volume": 364110000,
+          "volumeM": "364.1M",
+          "is_predicted": true
+        },
+        {
+          "date": "2026-12-31",
+          "dateShort": "🔮 12/31",
+          "open": 23.99,
+          "high": 24.36,
+          "low": 23.84,
+          "close": 24.2,
+          "volume": 422240000,
+          "volumeM": "422.2M",
           "is_predicted": true
         }
       ],
@@ -517,7 +517,7 @@
         }
       ],
       "has_ai": true,
-      "recommendation": "買入"
+      "recommendation": "賣出"
     },
     "02828": {
       "name": "恒生中國企業",
@@ -2420,7 +2420,7 @@
         }
       ],
       "has_ai": true,
-      "recommendation": "賣出"
+      "recommendation": "買入"
     },
     "02729": {
       "name": "凱樂士科技",
@@ -2939,7 +2939,7 @@
         }
       ],
       "has_ai": true,
-      "recommendation": "持有"
+      "recommendation": "買入"
     },
     "06869": {
       "name": "長飛光纖光纜",
